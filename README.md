@@ -1,3 +1,20 @@
+# Microservices CI/CD on Azure Kubernetes Service
+
+Deakin University SIT722 (DevOps) coursework. The starter app and the tutorial below come from the unit's [week08 template](https://github.com/sit722-devops/week08); this fork adds my own delivery pipeline, infrastructure and monitoring work.
+
+**What I built on top of the template**
+- **Infrastructure as code:** Terraform for the resource group, Azure Container Registry, a three-node AKS cluster and a storage account (`terraform/`). CI checks formatting and validates it on every run.
+- **Image security scanning:** Docker Scout CVE and recommendation reports for every image before it is pushed to ACR, and a dependency upgrade in the user service to fix a Scout finding.
+- **Staged delivery:** CI, then deploy to staging, then automated staging tests, then a manual production deploy of the exact commit SHA that passed staging, with no rebuild (`.github/workflows/01` to `04`).
+- **Monitoring:** Prometheus and Grafana via Helm, a ServiceMonitor for the user service's `/metrics` endpoint and a dashboard ConfigMap (`monitoring/`).
+- **Runbook:** [docs/SIT722-10.2D-runbook.md](docs/SIT722-10.2D-runbook.md) covers secrets, pipeline order and safe Terraform use.
+
+Terraform state, variable values and Azure credentials are kept out of the repository.
+
+The original unit tutorial follows.
+
+---
+
 # Week 08 – Continuous Delivery with GitHub Actions and Kubernetes
 
 In Week 07, we implemented a Continuous Integration (CI) pipeline using GitHub Actions. The pipeline automatically tested the backend services, built Docker images, and pushed the successfully built images to Azure Container Registry (ACR).
@@ -311,4 +328,3 @@ After the production deployment completes:
 - Access the production application.
 - Confirm that the application is working correctly.
 - Verify that production is running the same image SHA that was tested in staging.
-Week 08 CI/CD practical test.
